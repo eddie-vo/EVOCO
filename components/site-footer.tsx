@@ -239,7 +239,7 @@ export function SiteFooter() {
             <p className="text-xs tracking-wide text-slate-400">
               © {new Date().getFullYear()} Eddie Vo Company. All rights reserved.
             </p>
-            <p className="text-xs text-slate-400">Cambridge · Boston · Remote</p>
+            <p className="text-xs text-slate-400">Fitchburg · Boston · Remote</p>
           </div>
         </div>
       </footer>
