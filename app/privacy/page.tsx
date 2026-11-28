@@ -15,7 +15,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
-            Last updated: August 2, 2026
+            Last updated: November 28, 2026
           </p>
 
           <div className="mt-12 space-y-8 text-base leading-relaxed text-slate-600">
@@ -30,8 +30,41 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 When you fill out a form or reach out, we may collect your name, email address,
                 company name, and any details you choose to share about your project. We also
-                collect basic usage data such as pages visited and device type through standard
-                analytics tools.
+                collect basic usage data such as pages visited and device type through analytics
+                tools, including Google Analytics.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-xl font-semibold text-foreground">Google Analytics</h2>
+              <p className="mt-3">
+                We use Google Analytics, a web analytics service provided by Google LLC, to
+                understand how visitors find and use our site. Google Analytics uses cookies to
+                collect information such as the pages you visit, how long you stay, the site that
+                referred you, your approximate location, and your browser and device type. This
+                information is aggregated and used to improve our website; we do not use it to
+                identify you personally.
+              </p>
+              <p className="mt-3">
+                Google processes this data according to its own policies. You can learn more in{" "}
+                <a
+                  href="https://policies.google.com/technologies/partner-sites"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary hover:underline"
+                >
+                  how Google uses information from sites that use its services
+                </a>
+                . To opt out of Google Analytics on all websites, you can install the{" "}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary hover:underline"
+                >
+                  Google Analytics Opt-out Browser Add-on
+                </a>
+                , or block or delete cookies in your browser settings.
               </p>
             </div>
 
@@ -56,8 +89,9 @@ export default function PrivacyPage() {
             <div>
               <h2 className="text-xl font-semibold text-foreground">Third parties</h2>
               <p className="mt-3">
-                We may use trusted service providers (for example hosting, analytics, or form
-                delivery) who process data on our behalf. They are only permitted to use that data
+                We use trusted service providers who process data on our behalf, including
+                Cloudflare (hosting), Google Analytics (site analytics), and
+                Formspree (contact form delivery). They are only permitted to use that data
                 to perform services for us.
               </p>
             </div>
