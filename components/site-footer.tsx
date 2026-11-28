@@ -136,9 +136,9 @@ export function SiteFooter() {
               </span>
             </a>
             <address className="not-italic text-sm leading-relaxed text-muted-foreground">
-              418 Massachusetts Ave, Suite 210
+              473 Main Street, 3rd Floor
               <br />
-              Cambridge, MA 02139
+              Fitchburg, MA 01420
             </address>
             <ul className="flex items-center gap-2" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (
