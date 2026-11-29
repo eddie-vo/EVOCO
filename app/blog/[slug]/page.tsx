@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = post.coverImage ? SITE_URL + post.coverImage.src : undefined
 
   return {
-    title: `${post.title} — Eddie Vo Company`,
+    title: { absolute: post.title.length + " — Eddie Vo Company".length <= 60 ? `${post.title} — Eddie Vo Company` : post.title },
     description: post.excerpt || undefined,
     alternates: { canonical },
     openGraph: {
