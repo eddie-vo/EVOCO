@@ -5,6 +5,10 @@ import { parseBlogPost } from "./blog-post.mjs"
 
 export const SITE_URL = "https://eddievo.co"
 
+export function displayDate(post: ReturnType<typeof parseBlogPost>) {
+  return post.editorialDate ? post.editorialDate + "T14:00:00Z" : post.publishedAt
+}
+
 export function getAllPosts() {
   const root = process.cwd()
   const directory = join(root, "content", "blog")
@@ -19,7 +23,8 @@ export function getAllPosts() {
       return post
     })
     .filter((post) => Date.parse(post.publishedAt) <= Date.now())
-    .sort((first, second) => Date.parse(second.publishedAt) - Date.parse(first.publishedAt) ||
+    .sort((first, second) => Date.parse(displayDate(second)) - Date.parse(displayDate(first)) ||
+      Date.parse(second.publishedAt) - Date.parse(first.publishedAt) ||
       first.slug.localeCompare(second.slug))
 }
 

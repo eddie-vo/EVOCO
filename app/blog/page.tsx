@@ -3,7 +3,7 @@ import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { SiteFooter } from "@/components/site-footer"
-import { getAllPosts, SITE_URL } from "@/lib/blog"
+import { displayDate, getAllPosts, SITE_URL } from "@/lib/blog"
 
 export const metadata: Metadata = {
   title: "Blog — Eddie Vo Company",
@@ -80,7 +80,7 @@ export default async function BlogPage() {
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => {
                 const coverSrc = post.coverImage?.src
-                const dateLabel = formatDate(post.publishedAt)
+                const dateLabel = formatDate(displayDate(post))
 
                 return (
                   <li key={post.slug}>

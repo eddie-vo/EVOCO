@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { SiteFooter } from "@/components/site-footer"
 import Markdown from "react-markdown"
-import { getAllPostSlugs, getPostBySlug, SITE_URL } from "@/lib/blog"
+import { displayDate, getAllPostSlugs, getPostBySlug, SITE_URL } from "@/lib/blog"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   const coverSrc = post.coverImage?.src
-  const dateLabel = formatDate(post.publishedAt)
+  const dateLabel = formatDate(displayDate(post))
   const canonical = `${SITE_URL}/blog/${post.slug}`
   const structuredData = {
     "@context": "https://schema.org",
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
             </a>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              {dateLabel ? <time dateTime={post.publishedAt ?? undefined}>{dateLabel}</time> : null}
+              {dateLabel ? <time dateTime={post.editorialDate ?? post.publishedAt}>{dateLabel}</time> : null}
               {dateLabel && post.author ? <span aria-hidden>·</span> : null}
               {post.author ? <span>{post.author}</span> : null}
             </div>
